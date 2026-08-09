@@ -3,56 +3,61 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ASTRA — Post-Tornado Building Damage Recognition</title>
+<title>ASTRA: Post-Tornado Building Damage Recognition</title>
 <meta name="description" content="ASTRA: a large-scale framework for automated post-tornado building damage recognition under the IN-CORE engineering taxonomy." />
 
 <!-- ============================================================= -->
+<!--  EDIT EVERYTHING IN THE CONFIG BLOCK BELOW.                    -->
+<!--  You should not need to touch the HTML/CSS to update content. -->
 <!--  Search for "ADD A NEWS ITEM" to add updates.                 -->
 <!-- ============================================================= -->
 <script>
 const CONFIG = {
   /* ---- Header / hero ---- */
   shortName: "ASTRA",
-  title: "ASTRA: Architectural inSights for post-ToRnado damAge recognition",
+  title: "ASTRA: Architectural Insights for Post-Tornado Damage Recognition",
   tagline: "A systematic evaluation of 79 deep learning models on the Quad-State Tornado Damage benchmark.",
+  /* Published in Expert Systems with Applications (ESWA), Elsevier. */
+  venue: "Expert Systems with Applications (Elsevier), 2026",
+
   /* Author names with superscript affiliation markers. */
   authors: "Robinson Umeike<sup>1,2,*</sup>, Thang Dao<sup>1</sup>, Shane Crawford<sup>1</sup>, John van de Lindt<sup>3</sup>, Blythe Johnston<sup>3</sup>, Wanting (Lisa) Wang<sup>4</sup>, Trung Do<sup>5</sup>, Ajibola Mofikoya<sup>1</sup>, Sarbesh Banjara<sup>1</sup>, Cuong Pham<sup>5</sup>",
   /* Concise affiliation key (matches the superscripts above). */
-  affiliation: "<sup>1</sup>University of Alabama, Civil, Construction &amp; Environmental Engineering · <sup>2</sup>University of Alabama, Computer Science · <sup>3</sup>Colorado State University · <sup>4</sup>Old Dominion University · <sup>5</sup>University of South Alabama. &nbsp;<sup>*</sup>Corresponding author.",
+  affiliation: "<sup>1</sup>Civil, Construction &amp; Environmental Engineering, University of Alabama &nbsp;&middot;&nbsp; <sup>2</sup>Computer Science, University of Alabama &nbsp;&middot;&nbsp; <sup>3</sup>Civil &amp; Environmental Engineering, Colorado State University &nbsp;&middot;&nbsp; <sup>4</sup>Civil &amp; Environmental Engineering, Old Dominion University &nbsp;&middot;&nbsp; <sup>5</sup>Civil, Coastal &amp; Environmental Engineering, University of South Alabama",
 
   /* ---- Action buttons. status: "active" | "soon" | "disabled" ----
-     For "active", provide an href. For "soon"/"disabled", href is ignored.
-     To turn the Code button live later: set status:"active" and paste the URL. */
+     For "active", provide an href. For "soon"/"disabled", href is ignored. */
   links: [
-    { label: "Paper",   href: "#",  status: "active" },   // <-- replace href with paper/PDF/arXiv URL
-    { label: "Code",    href: "https://github.com/crumeike/ASTRA", status: "soon" }, // flip to "active" when ready
-    { label: "Dataset", href: "#",  status: "soon" }      // availability TBD; flip to "active" + URL if/when cleared
+    { label: "Paper",  href: "https://doi.org/10.1016/j.eswa.2026.133915", status: "active" },
+    { label: "Code",   href: "https://github.com/crumeike/ASTRA", status: "soon" } // flip to "active" when the repo is public
   ],
 
-  /* ---- Overview paragraph (plain text; replace freely) ---- */
-  overview: "Rapid and accurate building damage assessment after tornadoes is critical for emergency response and recovery, yet automated methods struggle with the visual complexity of tornado-induced wreckage, severe domain shift, and extreme class imbalance. ASTRA is a large-scale framework that evaluates 79 open-source models (67 CNNs and 12 Vision Transformers) across 38 hyperparameter variations in 2,420 controlled experiments on the expertly curated Quad-State Tornado Damage (QSTD) benchmark of 5,517 street-view images annotated under the IN-CORE engineering taxonomy. The study disentangles the roles of architecture, optimization, and pre-training source, and validates cross-event generalization on the held-out Tuscaloosa-Moore Tornado Damage (TMTD) dataset.",
+  /* ---- Overview paragraph ---- */
+  overview: "Rapid, accurate building damage assessment after tornadoes is critical for emergency response and recovery, yet automated methods struggle with the visual complexity of tornado-induced wreckage, severe domain shift, and extreme class imbalance. ASTRA is a large-scale framework that evaluates 79 open-source models (67 CNNs and 12 Vision Transformers) across 38 hyperparameter variations in 2,420 controlled experiments on the expertly curated Quad-State Tornado Damage (QSTD) benchmark of 5,517 street-view images annotated under the IN-CORE engineering taxonomy. The study disentangles the roles of architecture, optimization, and pre-training source, and validates cross-event generalization on the held-out Tuscaloosa-Moore Tornado Damage (TMTD) dataset.",
 
-  /* ---- News / Updates ----
-     Most-recent-first is handled automatically (sorted by date).
-     Dates are ISO "YYYY-MM-DD". ===== ADD A NEWS ITEM ===== just copy a line: */
+  /* ---- News / Updates (most-recent-first is automatic) ----
+     ===== ADD A NEWS ITEM ===== copy a line below. Dates are "YYYY-MM-DD". */
   news: [
-    { date: "2026-06-29", body: "Project page is live. Code release coming soon." },
-    // { date: "2026-06-15", body: "Manuscript submitted for peer review." },
-    // { date: "2026-07-01", body: "Your next update here." },
+    { date: "2026-08-01", body: "Paper published in Expert Systems with Applications. (Update this date to the real publication date.)" },
+    { date: "2026-06-29", body: "Manuscript submitted for peer review." },
+    // { date: "2026-08-15", body: "Your next update here." },
   ],
 
-  /* ---- BibTeX (shown in the copyable Citation box) ---- */
+  /* ---- BibTeX (ESWA / Elsevier @article). version of record ---- */
   bibtex: `@article{umeike2026astra,
   title   = {ASTRA: Architectural Insights for Post-Tornado Damage Recognition},
-  author  = {Coming soon!},
-  journal = {Under review},
-  year    = {2026}
+  author  = {Umeike, Robinson and Dao, Thang and Crawford, Shane and van de Lindt, John and Johnston, Blythe and Wang, Wanting and Do, Trung and Mofikoya, Ajibola and Banjara, Sarbesh and Pham, Cuong},
+  journal = {Expert Systems with Applications},
+  year    = {2026},
+  articleno = {133915},
+  doi     = {10.1016/j.eswa.2026.133915}
 }`,
 
   /* ---- Footer ---- */
-  contact: "Correspondence: coming soon!",
-  lastUpdated: "June 29, 2026"
+  contact: "Corresponding author: Robinson Umeike (crumeike@crimson.ua.edu)",
+  lastUpdated: "August 9, 2026"
 };
+
 </script>
 
 <style>
@@ -95,8 +100,9 @@ const CONFIG = {
     font-family:var(--serif); font-weight:600; line-height:1.18;
     font-size:clamp(30px,4.6vw,44px); margin:0 0 14px; letter-spacing:-.01em;
   }
-  .tagline{font-size:18px; color:var(--muted); margin:0 0 26px;}
-  /* .authors{font-size:16px; margin:0 0 4px;} */
+  .tagline{font-size:18px; color:var(--muted); margin:0 0 8px;}
+  .venue{font-size:14px; color:var(--accent); font-weight:600; letter-spacing:.02em; margin:0 0 22px;}
+  .authors{font-size:16px; margin:0 0 4px;}
   .affil{font-size:15px; color:var(--muted); margin:0 0 26px; font-style:italic;}
 
   /* buttons */
@@ -205,7 +211,8 @@ const CONFIG = {
     <div class="wrap">
       <h1 id="title"></h1>
       <p class="tagline" id="tagline"></p>
-      <!-- <p class="authors" id="authors"></p> -->
+      <p class="venue" id="venue"></p>
+      <p class="authors" id="authors"></p>
       <p class="affil" id="affil"></p>
       <div class="actions" id="actions"></div>
     </div>
@@ -260,11 +267,12 @@ const CONFIG = {
   const $ = (id) => document.getElementById(id);
 
   $("nav-brand").textContent = CONFIG.shortName;
-  document.title = CONFIG.shortName + " — Post-Tornado Building Damage Recognition";
+  document.title = CONFIG.shortName + ": Post-Tornado Building Damage Recognition";
   $("title").textContent = CONFIG.title;
   $("tagline").textContent = CONFIG.tagline;
-  // $("authors").innerHTML = CONFIG.authors;
-  // $("affil").innerHTML = CONFIG.affiliation;
+  if (CONFIG.venue) $("venue").textContent = CONFIG.venue;
+  $("authors").innerHTML = CONFIG.authors;
+  $("affil").innerHTML = CONFIG.affiliation;
   $("overview-text").textContent = CONFIG.overview;
   $("bibtex").textContent = CONFIG.bibtex;
   $("contact").textContent = CONFIG.contact;
@@ -291,7 +299,7 @@ const CONFIG = {
     }
   });
 
-  /* News — sorted most-recent-first */
+  /* News: sorted most-recent-first */
   const list = $("news-list");
   const fmt = (iso) => {
     const d = new Date(iso + "T00:00:00");
