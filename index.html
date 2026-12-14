@@ -5,340 +5,410 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ASTRA: Post-Tornado Building Damage Recognition</title>
 <meta name="description" content="ASTRA: a large-scale framework for automated post-tornado building damage recognition under the IN-CORE engineering taxonomy." />
+<meta property="og:title" content="ASTRA: Architectural Insights for Post-Tornado Damage Recognition" />
+<meta property="og:description" content="79 models, 2,420 experiments and cross-event evaluation for post-tornado building damage recognition." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 
 <!-- ============================================================= -->
 <!--  EDIT EVERYTHING IN THE CONFIG BLOCK BELOW.                    -->
-<!--  You should not need to touch the HTML/CSS to update content. -->
 <!--  Search for "ADD A NEWS ITEM" to add updates.                 -->
 <!-- ============================================================= -->
 <script>
 const CONFIG = {
-  /* ---- Header / hero ---- */
   shortName: "ASTRA",
-  title: "ASTRA: Architectural Insights for Post-Tornado Damage Recognition",
-  /* Display title with the ASTRA acronym letters emphasized (camelCase highlight). */
-  /* Display title: ASTRA acronym letters emphasized (camelCase), wording preserved. */
-  titleHTML: 'ASTRA: <span class="astra">A</span>rchitectural in<span class="astra">S</span>ights for post-<span class="astra">T</span>o<span class="astra">R</span>nado dam<span class="astra">A</span>ge recognition',
-  tagline: "A systematic evaluation of 79 deep learning models on the Quad-State Tornado Damage benchmark.",
-  /* Published in Expert Systems with Applications (ESWA), Elsevier. */
-  venue: "Expert Systems with Applications (Elsevier), 2026",
+  titleHTML: '<span class="astra">A</span>rchitectural in<span class="astra">S</span>ights for post-<span class="astra">T</span>o<span class="astra">R</span>nado dam<span class="astra">A</span>ge recognition',
+  tagline: "A systematic evaluation of 79 deep learning models for building damage recognition from post-tornado street-view imagery.",
+  venue: "Expert Systems with Applications 2026",
 
-  /* Author names with superscript affiliation markers. */
-  authors: "Robinson Umeike<sup>1,2,*</sup>, Thang Dao<sup>1</sup>, Shane Crawford<sup>1</sup>, John van de Lindt<sup>3</sup>, Blythe Johnston<sup>3</sup>, Wanting (Lisa) Wang<sup>4</sup>, Trung Do<sup>5</sup>, Ajibola Mofikoya<sup>1</sup>, Sarbesh Banjara<sup>1</sup>, Cuong Pham<sup>5</sup>",
-  /* Concise affiliation key (matches the superscripts above). */
-  affiliation: "<sup>1</sup>Civil, Construction &amp; Environmental Engineering, University of Alabama &nbsp;&middot;&nbsp; <sup>2</sup>Computer Science, University of Alabama &nbsp;&middot;&nbsp; <sup>3</sup>Civil &amp; Environmental Engineering, Colorado State University &nbsp;&middot;&nbsp; <sup>4</sup>Civil &amp; Environmental Engineering, Old Dominion University &nbsp;&middot;&nbsp; <sup>5</sup>Civil, Coastal &amp; Environmental Engineering, University of South Alabama",
+  /* Authors: [name, affiliation numbers, corresponding] */
+  authors: [
+    ["Robinson Umeike", "1", true], ["Thang Dao", "1"], ["Shane Crawford", "1"],
+    ["John van de Lindt", "2"], ["Blythe Johnston", "2"], ["Wanting (Lisa) Wang", "3"],
+    ["Trung Do", "4"], ["Ajibola Mofikoya", "1"], ["Sarbesh Banjara", "1"], ["Cuong Pham", "4"]
+  ],
+  affiliations: ["University of Alabama", "Colorado State University", "Old Dominion University", "University of South Alabama"],
 
-  /* ---- Action buttons. status: "active" | "soon" | "disabled" ----
-     For "active", provide an href. For "soon"/"disabled", href is ignored. */
+  /* Buttons. status: "active" | "soon" */
   links: [
-    { label: "Paper",  href: "https://doi.org/10.1016/j.eswa.2026.133915", status: "active" },
-    { label: "Code",   href: "https://github.com/crumeike/ASTRA", status: "active" }
+    { label: "Paper",   href: "https://doi.org/10.1016/j.eswa.2026.133915", status: "active" },
+    { label: "Code",    href: "https://github.com/crumeike/ASTRA", status: "active" },
+    { label: "Models",  href: "#models", status: "active" },
+    { label: "Dataset", href: "", status: "soon" }
   ],
 
-  /* ---- Overview paragraph ---- */
+  stats: [
+    ["79", "models evaluated", "67 CNNs and 12 Transformers"],
+    ["2,420", "controlled experiments", "38 hyperparameter variations"],
+    ["5,517", "QSTD images", "2021 Quad-State outbreak"],
+    ["2,393", "TMTD images", "held-out cross-event test"]
+  ],
+
   overview: "Rapid, accurate building damage assessment after tornadoes is critical for emergency response and recovery, yet automated methods struggle with the visual complexity of tornado-induced wreckage, severe domain shift, and extreme class imbalance. ASTRA is a large-scale framework that evaluates 79 open-source models (67 CNNs and 12 Vision Transformers) across 38 hyperparameter variations in 2,420 controlled experiments on the expertly curated Quad-State Tornado Damage (QSTD) benchmark of 5,517 street-view images annotated under the IN-CORE engineering taxonomy. The study disentangles the roles of architecture, optimization, and pre-training source, and validates cross-event generalization on the held-out Tuscaloosa-Moore Tornado Damage (TMTD) dataset.",
 
-  /* ---- News / Updates (most-recent-first is automatic) ----
-     ===== ADD A NEWS ITEM ===== copy a line below. Dates are "YYYY-MM-DD". */
-  news: [
-    { date: "2026-08-06", body: "Paper published in Expert Systems with Applications." },
-    { date: "2026-06-29", body: "Project page is live." },
-    // { date: "2026-06-29", body: "Manuscript submitted for peer review." },
-    // { date: "2026-08-15", body: "Your next update here." },
+  /* Key findings: [headline number, title, text] */
+  findings: [
+    ["+25 to +38", "Optimization decides the ranking", "Attention-based models rank near the bottom under the default configuration and gain 25 to 38 Macro-F1 points with SGD or a lower learning rate."],
+    ["Scene vs. object", "Scene pre-training is no shortcut", "After optimization, scene-centric Places365 pre-training does not surpass object-centric ImageNet-1K pre-training."],
+    ["+34.6", "Optimized models transfer", "On the held-out TMTD dataset, ConvNeXt-Base improves by 34.6 Macro-F1 points over its baseline without any re-training."]
   ],
 
-  /* ---- BibTeX (ESWA / Elsevier @article). version of record ---- */
+  /* Damage states (photos in assets/ds0.jpg ... ds5.jpg) */
+  damage: [
+    ["DS0", "Undamaged", "No visible tornado-induced structural damage."],
+    ["DS1", "Slight", "Minor roof-covering or single window or door failure."],
+    ["DS2", "Moderate", "Multiple component failures, partial roof-covering loss."],
+    ["DS3", "Extensive", "Major roof-covering and sheathing loss."],
+    ["DS4", "Complete", "Roof-to-wall connection failure or collapse."],
+    ["DS5", "Debris", "Obstruction, debris, or no building in view."]
+  ],
+
+  /* Released models. qstd / tmtd = Macro-F1 (%) on QSTD test and TMTD zero-shot */
+  models: [
+    {"name": "ConvNeXt-Base", "repo": "crumeike/astra-convnext-base", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 68.0, "tmtd": 46.4},
+    {"name": "EfficientNet-B3", "repo": "crumeike/astra-efficientnet-b3", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 67.7, "tmtd": 34.8},
+    {"name": "EfficientNet-B6", "repo": "crumeike/astra-efficientnet-b6", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 64.5, "tmtd": 32.4},
+    {"name": "MobileNetV3-Large", "repo": "crumeike/astra-mobilenet-v3-large", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 64.3, "tmtd": 32.5},
+    {"name": "RegNetX-1.6GF", "repo": "crumeike/astra-regnet-x-1.6gf", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 66.5, "tmtd": 35.9},
+    {"name": "ResNet-18", "repo": "crumeike/astra-resnet18", "type": "CNN", "pretrain": "ImageNet-1K", "qstd": 65.2, "tmtd": 35.5},
+    {"name": "ResNet-18", "repo": "crumeike/astra-resnet18-places365", "type": "CNN", "pretrain": "Places365", "qstd": 64.4, "tmtd": 30.6},
+    {"name": "Swin-V2-B", "repo": "crumeike/astra-swin-v2-b", "type": "Transformer", "pretrain": "ImageNet-1K", "qstd": 66.1, "tmtd": 34.3},
+    {"name": "Swin-V2-S", "repo": "crumeike/astra-swin-v2-s", "type": "Transformer", "pretrain": "ImageNet-1K", "qstd": 63.1, "tmtd": 36.7},
+    {"name": "ViT-B/32", "repo": "crumeike/astra-vit-b-32", "type": "Transformer", "pretrain": "ImageNet-1K", "qstd": 63.4, "tmtd": 34.3},
+    {"name": "ViT-L/16", "repo": "crumeike/astra-vit-l-16", "type": "Transformer", "pretrain": "ImageNet-1K", "qstd": 66.3, "tmtd": 37.0}
+  ],
+
+  /* ===== ADD A NEWS ITEM ===== Dates are "YYYY-MM-DD". */
+  news: [
+    { date: "2026-12-14", body: "Code updated with documentation and experiment configs. Trained models released on Hugging Face." },
+    { date: "2026-08-06", body: "Paper published in Expert Systems with Applications." },
+    { date: "2026-06-29", body: "Project page is live." }
+  ],
+
   bibtex: `@article{umeike2026astra,
-  title   = {ASTRA: Architectural Insights for Post-Tornado Damage Recognition},
-  author  = {Umeike, Robinson and Dao, Thang and Crawford, Shane and van de Lindt, John and Johnston, Blythe and Wang, Wanting and Do, Trung and Mofikoya, Ajibola and Banjara, Sarbesh and Pham, Cuong},
-  journal = {Expert Systems with Applications},
-  year    = {2026},
+  title     = {ASTRA: Architectural Insights for Post-Tornado Damage Recognition},
+  author    = {Umeike, Robinson and Dao, Thang and Crawford, Shane and van de Lindt, John and Johnston, Blythe and Wang, Wanting and Do, Trung and Mofikoya, Ajibola and Banjara, Sarbesh and Pham, Cuong},
+  journal   = {Expert Systems with Applications},
+  year      = {2026},
   articleno = {133915},
-  doi     = {10.1016/j.eswa.2026.133915}
+  doi       = {10.1016/j.eswa.2026.133915}
 }`,
 
-  /* ---- Footer ---- */
-  contact: "Corresponding author: Robinson Umeike (crumeike@crimson.ua.edu)",
-  lastUpdated: "August 9, 2026"
+  contact: "Robinson Umeike, crumeike@crimson.ua.edu",
+  lastUpdated: "December 14, 2026"
 };
-
 </script>
 
 <style>
   :root{
-    --ink:#1b2733; --muted:#5c6b7a; --bg:#ffffff; --bg-alt:#f6f8fa;
-    --line:#e6eaef; --accent:#2f5d8a; --accent-dark:#244a70; --accent-ink:#ffffff;
-    --maxw:760px;
-    /* Damage-severity scale (DS0 undamaged -> DS5 debris/non-structural) */
+    --ink:#0f1f33; --body:#334155; --muted:#64748b; --line:#e2e8f0; --bg-alt:#f6f8fb;
+    --navy:#1e3a5f; --navy-2:#2c5282; --tint:#eef3f9;
     --ds0:#2e7d5b; --ds1:#6aa84f; --ds2:#c9a227; --ds3:#d98324; --ds4:#c44536; --ds5:#6b7280;
-    --serif:"Iowan Old Style",Georgia,"Palatino Linotype","Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Source Serif 4",Georgia,serif;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --wide:1160px; --narrow:820px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
-  body{
-    margin:0; color:var(--ink); background:var(--bg);
-    font-family:var(--sans); font-size:17px; line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent);}
-  a:hover{color:var(--accent-dark);}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  body{margin:0; font-family:var(--sans); color:var(--body); background:#fff; font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased;}
+  a{color:var(--navy-2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--wide); margin:0 auto; padding:0 28px;}
+  .narrow{max-width:var(--narrow); margin-left:auto; margin-right:auto;}
 
-  /* slim top nav */
-  .topbar{
-    position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(150%) blur(6px); border-bottom:1px solid var(--line);
-  }
-  .topbar .row{display:flex; align-items:center; justify-content:space-between; height:52px;}
-  .topbar .brand{font-family:var(--serif); font-weight:600; letter-spacing:.02em;}
-  .topbar nav a{margin-left:20px; color:var(--muted); text-decoration:none; font-size:14px;}
-  .topbar nav a:hover{color:var(--ink);}
-  @media (max-width:520px){ .topbar nav a{margin-left:14px;} .topbar nav a:first-child{margin-left:0;} }
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .topbar .row{display:flex; align-items:center; justify-content:space-between; height:58px;}
+  .brand{font-weight:700; letter-spacing:.08em; color:var(--navy); font-size:15px; display:flex; align-items:center; gap:10px;}
+  .brand .dots{display:flex; gap:3px;}
+  .brand .dots i{width:7px; height:7px; border-radius:2px; display:block;}
+  .topbar nav a{margin-left:26px; color:var(--muted); font-size:14px; font-weight:500;}
+  .topbar nav a:hover{color:var(--navy); text-decoration:none;}
+  @media (max-width:720px){ .topbar nav{display:none;} }
 
   /* hero */
-  header.hero{padding:64px 0 0;}
-  h1 .astra{color:var(--accent); font-weight:700;}
-  h1{
-    font-family:var(--serif); font-weight:600; line-height:1.18;
-    font-size:clamp(30px,4.6vw,44px); margin:0 0 14px; letter-spacing:-.01em;
-  }
-  .tagline{font-size:18px; color:var(--muted); margin:0 0 8px;}
-  .venue{font-size:14px; color:var(--accent); font-weight:600; letter-spacing:.02em; margin:0 0 22px;}
-  .authors{font-size:16px; margin:0 0 4px;}
-  .affil{font-size:15px; color:var(--muted); margin:0 0 26px; font-style:italic;}
+  .hero{position:relative; overflow:hidden; padding:72px 0 40px; text-align:center;
+    background:radial-gradient(1200px 420px at 50% -80px, #e7eef8 0%, rgba(231,238,248,0) 70%), #fff;}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px; mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%); -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 65%);}
+  .hero > *{position:relative;}
+  .venue{display:inline-block; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--navy);
+    background:#fff; border:1px solid #cdd9e8; padding:6px 14px; border-radius:999px; margin-bottom:22px;}
+  .acronym{font-family:var(--serif); font-weight:700; font-size:clamp(52px,8vw,84px); line-height:1; letter-spacing:.02em; color:var(--ink); margin:0;}
+  h1{font-family:var(--serif); font-weight:600; font-size:clamp(22px,3vw,32px); line-height:1.3; color:var(--ink); margin:14px auto 14px; max-width:900px;}
+  h1 .astra{color:var(--navy-2); font-weight:700;}
+  .tagline{font-size:18px; color:var(--muted); max-width:720px; margin:0 auto 26px;}
+  .authors{font-size:16.5px; color:var(--ink); max-width:900px; margin:0 auto 8px;}
+  .authors span{white-space:nowrap;}
+  .authors sup{font-size:11px; color:var(--navy-2); margin-left:1px;}
+  .affils{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 22px; font-size:14px; color:var(--muted); margin:6px auto 4px;}
+  .affils sup{color:var(--navy-2); margin-right:2px;}
+  .corr{font-size:13px; color:var(--muted); margin:2px 0 26px;}
+  .actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px;}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; padding:10px 20px; border-radius:10px;
+    border:1px solid var(--navy); background:var(--navy); color:#fff; transition:all .15s ease;}
+  .btn:hover{background:var(--navy-2); border-color:var(--navy-2); color:#fff; text-decoration:none; transform:translateY(-1px);}
+  .btn.ghost{background:#fff; color:var(--navy); border-color:#cdd9e8;}
+  .btn.ghost:hover{border-color:var(--navy); color:var(--navy);}
+  .btn.soon{background:var(--bg-alt); color:var(--muted); border-color:var(--line); cursor:default;}
+  .btn.soon:hover{transform:none;}
+  .pill{font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#e2e8f0; color:var(--muted);}
+  .ico{flex:none; display:block;}
 
-  /* buttons */
-  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:42px;}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
-    font-size:15px; font-weight:500; padding:10px 18px; border-radius:8px;
-    border:1px solid var(--accent); color:var(--accent-ink); background:var(--accent);
-    transition:background .15s ease, border-color .15s ease;
-  }
-  .btn:hover{background:var(--accent-dark); border-color:var(--accent-dark); color:var(--accent-ink);}
-  .btn:focus-visible{outline:3px solid #9dc1e8; outline-offset:2px;}
-  .btn .ico{flex:none; display:block;}
-  .btn span{display:inline-block;}
-  .btn--ghost{background:#fff; color:var(--accent); border-color:var(--line);}
-  .btn--ghost:hover{background:#eaf2fb; color:var(--accent-dark); border-color:var(--accent);}
-  .btn--soon{
-    background:var(--bg-alt); color:var(--muted); border-color:var(--line);
-    cursor:not-allowed;
-  }
-  .btn--soon:hover{background:var(--bg-alt); color:var(--muted);}
-  .pill{
-    font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
-    padding:2px 7px; border-radius:999px; background:#e7ecf2; color:var(--muted);
-  }
+  /* figure */
+  .figure{margin:44px auto 0; max-width:1060px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px;
+    box-shadow:0 1px 2px rgba(15,31,51,.04), 0 18px 50px -20px rgba(15,31,51,.18);}
+  .figure img{width:100%; height:auto; display:block;}
+  .caption{font-size:14px; color:var(--muted); text-align:center; margin:14px auto 0; max-width:820px;}
 
-  /* severity strip (signature element) */
-  .severity{display:flex; height:8px; width:100%; border-radius:4px; overflow:hidden;}
-  .severity span{flex:1;}
-  .severity span:nth-child(1){background:var(--ds0);}
-  .severity span:nth-child(2){background:var(--ds1);}
-  .severity span:nth-child(3){background:var(--ds2);}
-  .severity span:nth-child(4){background:var(--ds3);}
-  .severity span:nth-child(5){background:var(--ds4);}
-  .severity span:nth-child(6){background:var(--ds5);}
-  .severity-legend{
-    display:flex; justify-content:space-between; gap:6px; margin-top:8px;
-    font-size:11px; color:var(--muted); letter-spacing:.02em; flex-wrap:wrap;
-  }
-  .severity-legend span{flex:1; text-align:center; min-width:46px;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:48px 0 8px;}
+  .stat{background:var(--bg-alt); border:1px solid var(--line); border-radius:14px; padding:22px 20px; text-align:center;}
+  .stat b{display:block; font-family:var(--serif); font-size:38px; line-height:1.1; color:var(--navy);}
+  .stat span{display:block; font-weight:600; color:var(--ink); margin-top:6px; font-size:15px;}
+  .stat small{display:block; color:var(--muted); font-size:13px; margin-top:2px;}
+  @media (max-width:860px){ .stats{grid-template-columns:repeat(2,1fr);} .figure{padding:10px; border-radius:12px;} }
 
   /* sections */
-  section{padding:46px 0; border-top:1px solid var(--line);}
-  section:first-of-type{border-top:none;}
-  h2{
-    font-family:var(--serif); font-weight:600; font-size:24px; margin:0 0 6px;
-    display:flex; align-items:baseline; gap:12px;
-  }
-  h2 .mark{
-    width:30px; height:3px; border-radius:2px; flex:none;
-    background:linear-gradient(90deg,var(--ds0),var(--ds2),var(--ds4));
-    transform:translateY(-4px);
-  }
-  .lead{color:var(--ink);}
+  section{padding:72px 0 8px;}
+  .eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-2); text-align:center; margin:0 0 8px;}
+  h2{font-family:var(--serif); font-weight:700; font-size:clamp(26px,3.2vw,34px); color:var(--ink); text-align:center; margin:0 0 14px; line-height:1.2;}
+  .sub{text-align:center; color:var(--muted); max-width:700px; margin:0 auto 34px;}
+  .lead{font-size:17px; color:var(--body); text-align:justify; hyphens:auto;}
+  .note{font-size:14px; color:var(--muted); text-align:center; margin-top:16px;}
+
+  /* findings */
+  .findings{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .finding{border:1px solid var(--line); border-radius:16px; padding:26px 24px; background:#fff; position:relative; overflow:hidden;}
+  .finding::before{content:""; position:absolute; left:0; top:0; right:0; height:4px; background:linear-gradient(90deg,var(--ds0),var(--ds2),var(--ds4));}
+  .finding b{display:block; font-family:var(--serif); font-size:30px; color:var(--navy); line-height:1.15;}
+  .finding h3{font-size:16.5px; color:var(--ink); margin:10px 0 6px;}
+  .finding p{margin:0; font-size:15px; color:var(--body);}
+  @media (max-width:900px){ .findings{grid-template-columns:1fr;} }
+
+  /* damage states */
+  .damage{display:grid; grid-template-columns:repeat(6,1fr); gap:14px;}
+  .ds{border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff;}
+  .ds img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;}
+  .ds .lab{padding:12px 12px 14px; border-top:4px solid var(--c);}
+  .ds .lab b{color:var(--ink); font-size:14.5px;}
+  .ds .lab b em{font-style:normal; color:var(--c); margin-right:6px;}
+  .ds .lab p{margin:4px 0 0; font-size:13px; color:var(--muted); line-height:1.45;}
+  @media (max-width:980px){ .damage{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:560px){ .damage{grid-template-columns:repeat(2,1fr);} }
+
+  /* models */
+  .models{display:flex; flex-wrap:wrap; justify-content:center; gap:16px;}
+  .model{display:block; flex:0 1 262px; border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; background:#fff; color:var(--body); transition:all .15s ease;}
+  .model:hover{border-color:var(--navy-2); box-shadow:0 10px 30px -18px rgba(30,58,95,.5); text-decoration:none; transform:translateY(-2px);}
+  .model .top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .model h3{font-size:16px; color:var(--ink); margin:0;}
+  .tag{font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; background:var(--tint); color:var(--navy);}
+  .tag.tr{background:#f3eefc; color:#5b3fa0;}
+  .model .meta{font-size:12.5px; color:var(--muted); margin:4px 0 12px;}
+  .scores{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .scores div{background:var(--bg-alt); border-radius:9px; padding:8px 10px;}
+  .scores small{display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+  .scores strong{font-size:18px; color:var(--ink);}
+  .model .repo{display:block; margin-top:12px; font-family:var(--mono); font-size:12px; color:var(--navy-2);}
+  pre.code{background:#0f1f33; color:#e2e8f0; border-radius:12px; padding:16px 18px; font-family:var(--mono); font-size:13.5px; overflow:auto; margin:26px auto 0; max-width:820px;}
 
   /* news */
-  ul.news{list-style:none; margin:14px 0 0; padding:0;}
-  ul.news li{display:flex; gap:18px; padding:14px 0; border-bottom:1px solid var(--line);}
+  ul.news{list-style:none; margin:0 auto; padding:0; max-width:var(--narrow);}
+  ul.news li{display:flex; gap:22px; padding:16px 0; border-bottom:1px solid var(--line);}
   ul.news li:last-child{border-bottom:none;}
-  ul.news time{
-    flex:none; width:104px; color:var(--accent); font-family:var(--mono);
-    font-size:13px; padding-top:2px;
-  }
-  ul.news .body{color:var(--ink);}
-  @media (max-width:520px){
-    ul.news li{flex-direction:column; gap:2px;}
-    ul.news time{width:auto;}
-  }
+  ul.news time{flex:none; width:110px; color:var(--navy-2); font-weight:600; font-size:14px;}
+  @media (max-width:560px){ ul.news li{flex-direction:column; gap:2px;} }
 
   /* citation */
-  .cite-wrap{position:relative; margin-top:14px;}
-  pre.bib{
-    margin:0; background:var(--bg-alt); border:1px solid var(--line); border-radius:10px;
-    padding:18px 18px; overflow:auto; font-family:var(--mono); font-size:13.5px;
-    line-height:1.55; color:#243; white-space:pre;
-  }
-  .copy-btn{
-    position:absolute; top:10px; right:10px;
-    font-family:var(--sans); font-size:13px; font-weight:500;
-    padding:6px 12px; border-radius:7px; border:1px solid var(--line);
-    background:#fff; color:var(--accent); cursor:pointer; transition:all .15s ease;
-  }
-  .copy-btn:hover{background:var(--accent); color:#fff; border-color:var(--accent);}
-  .copy-btn:focus-visible{outline:3px solid #9dc1e8; outline-offset:2px;}
-  .copy-btn.copied{background:var(--ds0); color:#fff; border-color:var(--ds0);}
+  .cite-wrap{position:relative; max-width:var(--narrow); margin:0 auto;}
+  pre.bib{margin:0; background:var(--bg-alt); border:1px solid var(--line); border-radius:12px; padding:20px; overflow:auto; font-family:var(--mono); font-size:13px; line-height:1.6; color:#1f2937; white-space:pre-wrap;}
+  .copy-btn{position:absolute; top:12px; right:12px; font-family:var(--sans); font-size:13px; font-weight:500; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--navy); cursor:pointer;}
+  .copy-btn:hover{background:var(--navy); color:#fff; border-color:var(--navy);}
 
   /* footer */
-  footer{border-top:1px solid var(--line); padding:30px 0 60px; color:var(--muted); font-size:14px;}
-  footer .severity{margin-bottom:22px;}
+  .severity{display:flex; height:6px; border-radius:3px; overflow:hidden;}
+  .severity span{flex:1;}
+  .severity span:nth-child(1){background:var(--ds0);} .severity span:nth-child(2){background:var(--ds1);}
+  .severity span:nth-child(3){background:var(--ds2);} .severity span:nth-child(4){background:var(--ds3);}
+  .severity span:nth-child(5){background:var(--ds4);} .severity span:nth-child(6){background:var(--ds5);}
+  footer{margin-top:80px; padding:0 0 46px; color:var(--muted); font-size:14px;}
+  footer .row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:22px;}
 </style>
 </head>
 <body>
 
-  <!-- Slim sticky nav -->
   <div class="topbar">
     <div class="wrap row">
-      <span class="brand" id="nav-brand">ASTRA</span>
-      <nav aria-label="Section navigation">
+      <span class="brand"><span class="dots" aria-hidden="true"><i style="background:var(--ds0)"></i><i style="background:var(--ds2)"></i><i style="background:var(--ds4)"></i></span>ASTRA</span>
+      <nav aria-label="Sections">
         <a href="#overview">Overview</a>
-        <a href="#updates">Updates</a>
+        <a href="#findings">Findings</a>
+        <a href="#taxonomy">Damage states</a>
+        <a href="#models">Models</a>
         <a href="#citation">Cite</a>
       </nav>
     </div>
   </div>
 
-  <!-- Hero -->
   <header class="hero">
     <div class="wrap">
+      <span class="venue" id="venue"></span>
+      <p class="acronym">ASTRA</p>
       <h1 id="title"></h1>
       <p class="tagline" id="tagline"></p>
-      <p class="venue" id="venue"></p>
       <p class="authors" id="authors"></p>
-      <p class="affil" id="affil"></p>
+      <div class="affils" id="affils"></div>
+      <p class="corr">* Corresponding author</p>
       <div class="actions" id="actions"></div>
-    </div>
-    <div class="wrap" aria-hidden="true">
-      <div class="severity">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
+
+      <div class="figure">
+        <img src="assets/astra_overview.svg" alt="ASTRA framework: street-view images pass through a pre-trained backbone and a 6-class head to predict a damage state from DS0 to DS5">
       </div>
-      <div class="severity-legend">
-        <span>DS0 None</span><span>DS1 Slight</span><span>DS2 Moderate</span>
-        <span>DS3 Extensive</span><span>DS4 Complete</span><span>DS5 Debris</span>
-      </div>
+      <p class="caption">Street-view images are classified into six IN-CORE damage states by pre-trained CNN and Transformer backbones. Models are optimized on QSTD and evaluated zero-shot on TMTD.</p>
+
+      <div class="stats" id="stats"></div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Overview -->
-    <section id="overview" aria-labelledby="overview-h">
-      <h2 id="overview-h"><span class="mark" aria-hidden="true"></span>Overview</h2>
-      <p class="lead" id="overview-text"></p>
+  <main>
+    <section id="overview">
+      <div class="wrap">
+        <p class="eyebrow">Overview</p>
+        <h2>Benchmarking damage recognition at scale</h2>
+        <div class="narrow"><p class="lead" id="overview-text"></p></div>
+      </div>
     </section>
 
-    <!-- News -->
-    <section id="updates" aria-labelledby="updates-h">
-      <h2 id="updates-h"><span class="mark" aria-hidden="true"></span>News &amp; Updates</h2>
-      <ul class="news" id="news-list"></ul>
+    <section id="findings">
+      <div class="wrap">
+        <p class="eyebrow">Key findings</p>
+        <h2>What drives performance</h2>
+        <p class="sub">Results across 2,420 controlled experiments and a strict cross-event test.</p>
+        <div class="findings" id="findings-list"></div>
+      </div>
     </section>
 
-    <!-- Citation -->
-    <section id="citation" aria-labelledby="citation-h">
-      <h2 id="citation-h"><span class="mark" aria-hidden="true"></span>Citation</h2>
-      <p>If you find this work useful, please cite:</p>
-      <div class="cite-wrap">
-        <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy BibTeX to clipboard">Copy</button>
-        <pre class="bib" id="bibtex" tabindex="0"></pre>
+    <section id="taxonomy">
+      <div class="wrap">
+        <p class="eyebrow">Damage states</p>
+        <h2>IN-CORE damage taxonomy</h2>
+        <p class="sub">Component-based damage states for residential buildings, extended with undamaged and debris classes.</p>
+        <div class="damage" id="damage-list"></div>
+        <p class="note">The QSTD and TMTD datasets are pending publication.</p>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="wrap">
+        <p class="eyebrow">Models</p>
+        <h2>Released models</h2>
+        <p class="sub">QSTD-trained models evaluated on TMTD, available on the Hugging Face Hub. Scores are Macro-F1 on the QSTD test set and zero-shot on TMTD.</p>
+        <div class="models" id="models-list"></div>
+        <pre class="code">python main.py --hf_model crumeike/astra-convnext-base --data_dir data/tmtd</pre>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="wrap">
+        <p class="eyebrow">News</p>
+        <h2>Updates</h2>
+        <ul class="news" id="news-list"></ul>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="wrap">
+        <p class="eyebrow">Citation</p>
+        <h2>Cite ASTRA</h2>
+        <div class="cite-wrap">
+          <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+          <pre class="bib" id="bibtex" tabindex="0"></pre>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="wrap">
-      <div class="severity" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <p id="contact"></p>
-      <p id="updated"></p>
+      <div class="severity" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="row"><span id="contact"></span><span id="updated"></span></div>
     </div>
   </footer>
 
 <script>
-  /* ---------- Render from CONFIG (no edits needed below) ---------- */
   const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-  $("nav-brand").textContent = CONFIG.shortName;
-  document.title = CONFIG.shortName + ": Post-Tornado Building Damage Recognition";
-  $("title").innerHTML = CONFIG.titleHTML || CONFIG.title;
+  $("venue").textContent = CONFIG.venue;
+  $("title").innerHTML = CONFIG.titleHTML;
   $("tagline").textContent = CONFIG.tagline;
-  if (CONFIG.venue) $("venue").textContent = CONFIG.venue;
-  $("authors").innerHTML = CONFIG.authors;
-  $("affil").innerHTML = CONFIG.affiliation;
+  $("authors").innerHTML = CONFIG.authors.map(([n, a, c]) =>
+    `<span>${esc(n)}<sup>${esc(a)}${c ? ",*" : ""}</sup></span>`).join(", &nbsp;");
+  $("affils").innerHTML = CONFIG.affiliations.map((a, i) => `<span><sup>${i + 1}</sup>${esc(a)}</span>`).join("");
   $("overview-text").textContent = CONFIG.overview;
   $("bibtex").textContent = CONFIG.bibtex;
   $("contact").textContent = CONFIG.contact;
-  $("updated").textContent = "Last updated: " + CONFIG.lastUpdated;
+  $("updated").textContent = "Last updated " + CONFIG.lastUpdated;
 
-  /* Buttons */
-  const actions = $("actions");
   const ICONS = {
     "Paper": `<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>`,
-    "Code":  `<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>`
+    "Code":  `<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>`,
+    "Models": `<span class="ico" aria-hidden="true" style="font-size:16px;line-height:1">&#129303;</span>`,
+    "Dataset": `<svg class="ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>`
   };
-  CONFIG.links.forEach((lnk, i) => {
-    const primary = i === 0;
-    const icon = ICONS[lnk.label] || "";
-    if (lnk.status === "active") {
-      const a = document.createElement("a");
-      a.className = "btn btn--ghost";
-      a.href = lnk.href;
-      a.innerHTML = icon + "<span>" + lnk.label + "</span>";
-      if (/^https?:/.test(lnk.href)) { a.target = "_blank"; a.rel = "noopener"; }
-      actions.appendChild(a);
+  CONFIG.links.forEach((l, i) => {
+    const icon = ICONS[l.label] || "";
+    if (l.status === "active") {
+      const a = el("a", "btn" + (i === 0 ? "" : " ghost"), icon + `<span>${esc(l.label)}</span>`);
+      a.href = l.href;
+      if (/^https?:/.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
+      $("actions").appendChild(a);
     } else {
-      const span = document.createElement("span");
-      span.className = "btn btn--soon";
-      span.setAttribute("aria-disabled", "true");
-      span.innerHTML = icon + "<span>" + lnk.label + "</span>" +
-        ' <span class="pill">' + (lnk.status === "soon" ? "Soon" : "N/A") + "</span>";
-      actions.appendChild(span);
+      $("actions").appendChild(el("span", "btn soon", icon + `<span>${esc(l.label)}</span> <span class="pill">Soon</span>`));
     }
   });
 
-  /* News: sorted most-recent-first */
-  const list = $("news-list");
-  const fmt = (iso) => {
-    const d = new Date(iso + "T00:00:00");
-    return isNaN(d) ? iso :
-      d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-  };
-  [...CONFIG.news].sort((a, b) => b.date.localeCompare(a.date)).forEach(item => {
-    const li = document.createElement("li");
-    const t = document.createElement("time");
-    t.dateTime = item.date; t.textContent = fmt(item.date);
-    const b = document.createElement("div");
-    b.className = "body"; b.textContent = item.body;
-    li.append(t, b); list.appendChild(li);
+  CONFIG.stats.forEach(([n, t, s]) =>
+    $("stats").appendChild(el("div", "stat", `<b>${esc(n)}</b><span>${esc(t)}</span><small>${esc(s)}</small>`)));
+
+  CONFIG.findings.forEach(([n, t, p]) =>
+    $("findings-list").appendChild(el("div", "finding", `<b>${esc(n)}</b><h3>${esc(t)}</h3><p>${esc(p)}</p>`)));
+
+  const DSC = ["var(--ds0)", "var(--ds1)", "var(--ds2)", "var(--ds3)", "var(--ds4)", "var(--ds5)"];
+  CONFIG.damage.forEach(([code, name, desc], i) => {
+    const d = el("div", "ds", `<img src="assets/ds${i}.jpg" alt="${esc(code)} ${esc(name)} example">` +
+      `<div class="lab"><b><em>${esc(code)}</em>${esc(name)}</b><p>${esc(desc)}</p></div>`);
+    d.style.setProperty("--c", DSC[i]);
+    $("damage-list").appendChild(d);
   });
 
-  /* Copy BibTeX */
+  CONFIG.models.forEach(m => {
+    const a = el("a", "model",
+      `<div class="top"><h3>${esc(m.name)}</h3><span class="tag${m.type === "Transformer" ? " tr" : ""}">${esc(m.type)}</span></div>` +
+      `<div class="meta">${esc(m.pretrain)} pre-training</div>` +
+      `<div class="scores"><div><small>QSTD</small><strong>${m.qstd.toFixed(1)}</strong></div>` +
+      `<div><small>TMTD</small><strong>${m.tmtd.toFixed(1)}</strong></div></div>` +
+      `<span class="repo">${esc(m.repo)}</span>`);
+    a.href = "https://huggingface.co/" + m.repo; a.target = "_blank"; a.rel = "noopener";
+    $("models-list").appendChild(a);
+  });
+
+  const fmt = (iso) => { const d = new Date(iso + "T00:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); };
+  [...CONFIG.news].sort((a, b) => b.date.localeCompare(a.date)).forEach(n => {
+    const li = el("li"); const t = el("time"); t.dateTime = n.date; t.textContent = fmt(n.date);
+    li.append(t, el("div", "", esc(n.body))); $("news-list").appendChild(li);
+  });
+
   const copyBtn = $("copy-btn");
   copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(CONFIG.bibtex);
-    } catch (e) {
-      const r = document.createRange(); r.selectNode($("bibtex"));
-      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      try { document.execCommand("copy"); } catch (_) {} sel.removeAllRanges();
-    }
-    copyBtn.textContent = "Copied"; copyBtn.classList.add("copied");
-    setTimeout(() => { copyBtn.textContent = "Copy"; copyBtn.classList.remove("copied"); }, 1800);
+    try { await navigator.clipboard.writeText(CONFIG.bibtex); } catch (e) {}
+    copyBtn.textContent = "Copied"; setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
   });
 </script>
 </body>
